@@ -16,11 +16,17 @@ const Sidebar = ({ activeSection, isMobileNavOpen, toggleMobileNav, navigateTo }
 
   return (
     <div className={`aside ${isMobileNavOpen ? 'open' : ''}`}>
-      <div className="logo">
-        <a href="#" onClick={(e) => { e.preventDefault(); navigateTo('home'); }}>
-          <span>P</span>rince
-        </a>
-      </div>
+      <a
+        href="#"
+        className="logo"
+        onClick={(e) => { e.preventDefault(); navigateTo('home'); }}
+      >
+        <span className="logo-mark">J</span>
+        <span className="logo-text">
+          Jacob
+          <span className="logo-sub">Full-Stack Developer</span>
+        </span>
+      </a>
 
       <div
         className={`nav-toggler ${isMobileNavOpen ? 'open' : ''}`}
@@ -30,6 +36,7 @@ const Sidebar = ({ activeSection, isMobileNavOpen, toggleMobileNav, navigateTo }
         <span></span>
       </div>
 
+      <span className="nav-label">Menu</span>
       <ul className="nav">
         {navItems.map(({ id, label, icon }) => (
           <li key={id}>
@@ -38,11 +45,28 @@ const Sidebar = ({ activeSection, isMobileNavOpen, toggleMobileNav, navigateTo }
               className={activeSection === id ? 'active' : ''}
               onClick={(e) => handleClick(e, id)}
             >
-              <i className={icon}></i> {label}
+              <i className={icon}></i>
+              <span>{label}</span>
             </a>
           </li>
         ))}
       </ul>
+
+      <div className="aside-footer">
+        <span className="status-pill">
+          <span className="status-dot"></span>
+          Available for work
+        </span>
+        <a
+          href="https://github.com/Jacobkitams?tab=repositories"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="aside-social"
+          aria-label="GitHub profile"
+        >
+          <i className="fab fa-github"></i>
+        </a>
+      </div>
     </div>
   );
 };

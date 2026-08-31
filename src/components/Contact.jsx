@@ -76,29 +76,29 @@ const Contact = ({ activeSection, prevSection, showToast, navigateTo }) => {
           <div className="contact-info-item padd-15">
             <div className="icon"><i className="fa fa-phone"></i></div>
             <h4>Call Us On</h4>
-            <p>+256 784630448</p>
+            <p>+256 775267911</p>
           </div>
           <div className="contact-info-item padd-15">
             <div className="icon"><i className="fa fa-map-marker-alt"></i></div>
             <h4>Location</h4>
-            <p>Salaama Road, Kampala, Uganda</p>
+            <p>Soya Stage, Kampala, Uganda</p>
           </div>
           <div className="contact-info-item padd-15">
             <div className="icon"><i className="fa fa-envelope"></i></div>
             <h4>Email</h4>
-            <p>princempunga422@gmail.com</p>
+            <p>jacobkitams200@gmail.com</p>
           </div>
           <div className="contact-info-item padd-15">
             <div className="icon"><i className="fab fa-github"></i></div>
             <h4>GitHub</h4>
             <p>
               <a
-                href="https://github.com/princempunga"
+                href="https://github.com/Jacobkitams?tab=repositories"
                 target="_blank"
                 rel="noopener noreferrer"
                 style={{ color: 'var(--text-black-700)' }}
               >
-                @princempunga
+                @Jacobkitams
               </a>
             </p>
           </div>

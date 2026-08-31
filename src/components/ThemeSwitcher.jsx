@@ -1,53 +1,41 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 
+/**
+ * Light / dark theme toggle.
+ * Dark is the default. The `dark` class lives on <html>; an inline script in
+ * index.html sets it before paint to avoid a flash. This component only writes
+ * to localStorage when the visitor actually flips the toggle, so a fresh visit
+ * always starts dark.
+ */
 const ThemeSwitcher = () => {
-  const [isOpen, setIsOpen] = useState(false);
-  const [isDarkMode, setIsDarkMode] = useState(false);
+  const [isDark, setIsDark] = useState(
+    () => typeof document !== 'undefined' && document.documentElement.classList.contains('dark')
+  );
+  const isFirstRun = useRef(true);
 
   useEffect(() => {
-    // Check initial dark mode state
-    if (document.body.classList.contains('dark')) {
-      setIsDarkMode(true);
+    document.documentElement.classList.toggle('dark', isDark);
+    if (isFirstRun.current) {
+      isFirstRun.current = false;
+      return;
     }
-  }, []);
-
-  const toggleSwitcher = () => {
-    setIsOpen(!isOpen);
-  };
-
-  const toggleDarkMode = () => {
-    setIsDarkMode(!isDarkMode);
-    document.body.classList.toggle('dark');
-  };
-
-  const setActiveStyle = (color) => {
-    const alternateStyles = document.querySelectorAll('.alternate-style');
-    alternateStyles.forEach((style) => {
-      if (color === style.getAttribute('title')) {
-        style.removeAttribute('disabled');
-      } else {
-        style.setAttribute('disabled', 'true');
-      }
-    });
-  };
+    try {
+      localStorage.setItem('color-theme', isDark ? 'dark' : 'light');
+    } catch {
+      /* storage unavailable — ignore */
+    }
+  }, [isDark]);
 
   return (
-    <div className={`style-switcher ${isOpen ? 'open' : ''}`}>
-      <div className="style-switcher-toggler s-icon" onClick={toggleSwitcher}>
-        <i className="fas fa-cog fa-spin"></i>
-      </div>
-      <div className="day-night s-icon" onClick={toggleDarkMode}>
-        <i className={`fas ${isDarkMode ? 'fa-sun' : 'fa-moon'}`}></i>
-      </div>
-      <h4>Theme Colors</h4>
-      <div className="colors">
-        <span className="color-1" onClick={() => setActiveStyle('color-1')}></span>
-        <span className="color-2" onClick={() => setActiveStyle('color-2')}></span>
-        <span className="color-3" onClick={() => setActiveStyle('color-3')}></span>
-        <span className="color-4" onClick={() => setActiveStyle('color-4')}></span>
-        <span className="color-5" onClick={() => setActiveStyle('color-5')}></span>
-      </div>
-    </div>
+    <button
+      type="button"
+      className="theme-toggle"
+      onClick={() => setIsDark((v) => !v)}
+      aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+      title={isDark ? 'Light mode' : 'Dark mode'}
+    >
+      <i className={`fas ${isDark ? 'fa-sun' : 'fa-moon'}`}></i>
+    </button>
   );
 };
 

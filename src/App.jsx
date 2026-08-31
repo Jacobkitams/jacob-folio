@@ -96,7 +96,7 @@ function App() {
       />
 
       <div className={`main-content ${isMobileNavOpen ? 'open' : ''}`}>
-        <Home        activeSection={activeSection} prevSection={prevSection} />
+        <Home        activeSection={activeSection} prevSection={prevSection} navigateTo={navigateTo} />
         <About       activeSection={activeSection} prevSection={prevSection} />
         <Services    activeSection={activeSection} prevSection={prevSection} />
         <Portfolio   activeSection={activeSection} prevSection={prevSection} />

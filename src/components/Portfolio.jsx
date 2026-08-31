@@ -2,12 +2,14 @@ import React, { useState } from 'react';
 import Section from './Section';
 
 const projects = [
-  { src: '/images/portfolio/Smart-attendance.png',  title: 'Smart Attendance System' },
-  { src: '/images/portfolio/mayele.png',            title: 'Reservation System' },
-  { src: '/images/portfolio/document.png',          title: 'Document Tracking System' },
-  { src: '/images/portfolio/voting system.png',     title: 'IUEA Voting System' },
-  { src: '/images/portfolio/Hotel management.png',  title: 'Luxul Hotel Management System' },
-  { src: '/images/portfolio/wifi request.png',      title: 'WiFi Request System' },
+  { src: '/images/portfolio/Sc1.png',   title: 'SoilSense',                tag: 'AI · Agriculture' },
+  { src: '/images/portfolio/Sc8.png',   title: 'NeuralBrain AI',           tag: 'AI · Health' },
+  { src: '/images/portfolio/Sc2.png',   title: 'NG Translation',           tag: 'Web Platform' },
+  { src: '/images/portfolio/Sc6.jpeg',  title: 'Maman African Restaurant', tag: 'E-commerce' },
+  { src: '/images/portfolio/Sc02.png',  title: 'IUEA Today Dashboard',     tag: 'Admin Panel' },
+  { src: '/images/portfolio/Sc3.png',   title: 'IUEA Community Portal',    tag: 'Web Platform' },
+  { src: '/images/portfolio/Sc7.jpeg',  title: 'IUEA Document Management', tag: 'System' },
+  { src: '/images/portfolio/Sc4.png',   title: 'IUEA Student Portal',      tag: 'Auth · Portal' },
 ];
 
 const Portfolio = ({ activeSection, prevSection }) => {
@@ -31,7 +33,7 @@ const Portfolio = ({ activeSection, prevSection }) => {
             </div>
           </div>
           <div className="row">
-            {projects.map(({ src, title }) => (
+            {projects.map(({ src, title, tag }) => (
               <div className="portfolio-item padd-15 animate-card" key={title}>
                 <div
                   className="portfolio-item-inner shadow-dark"
@@ -47,6 +49,10 @@ const Portfolio = ({ activeSection, prevSection }) => {
                       <i className="fa fa-search-plus portfolio-zoom-icon"></i>
                       <p className="portfolio-hover-title">{title}</p>
                     </div>
+                  </div>
+                  <div className="portfolio-item-meta">
+                    <span className="portfolio-item-title">{title}</span>
+                    {tag && <span className="portfolio-item-tag">{tag}</span>}
                   </div>
                 </div>
               </div>

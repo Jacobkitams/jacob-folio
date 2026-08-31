@@ -1,12 +1,36 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import Section from './Section';
+
+// Counts from 0 → target with an ease-out curve each time `run` flips to true.
+const useCountUp = (target, run, duration = 1100) => {
+  const [value, setValue] = useState(target);
+  useEffect(() => {
+    if (!run) return undefined;
+    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
+      setValue(target);
+      return undefined;
+    }
+    let raf;
+    let startTime;
+    setValue(0);
+    const step = (now) => {
+      if (startTime === undefined) startTime = now;
+      const p = Math.min((now - startTime) / duration, 1);
+      setValue(Math.round(target * (1 - Math.pow(1 - p, 3))));
+      if (p < 1) raf = requestAnimationFrame(step);
+    };
+    raf = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(raf);
+  }, [target, run, duration]);
+  return value;
+};
 
 // ─── Data ────────────────────────────────────────────────────────────────────
 const INFO_ITEMS = [
   { icon: 'fa fa-map-marker-alt', label: 'Location',       value: 'Kampala, Uganda' },
-  { icon: 'fa fa-envelope',       label: 'Email',          value: 'princempunga422@gmail.com' },
-  { icon: 'fa fa-phone',          label: 'Phone',          value: '+256 784630448' },
-  { icon: 'fab fa-github',        label: 'GitHub',         value: '@princempunga', link: 'https://github.com/princempunga' },
+  { icon: 'fa fa-envelope',       label: 'Email',          value: 'jacobkitams200@gmail.com' },
+  { icon: 'fa fa-phone',          label: 'Phone',          value: '+256 775267911' },
+  { icon: 'fab fa-github',        label: 'GitHub',         value: '@Jacobkitams', link: 'https://github.com/Jacobkitams?tab=repositories' },
   { icon: 'fa fa-code',           label: 'Specialization', value: 'Full-Stack & IT' },
   { icon: 'fa fa-check-circle',   label: 'Availability',   value: 'Available', badge: true },
 ];
@@ -39,8 +63,8 @@ const EDUCATION = [
   {
     title: 'High School Diploma / Diplôme d\'État',
     date:  'Completed: 2021',
-    org:   'Institut de l\'Unikis (DRC)',
-    loc:   'Kisangani, DRC',
+    org:   'Beni International School (DRC)',
+    loc:   'Beni, DRC',
     desc:  'Completed secondary education with focus on sciences and mathematics.',
   },
   {
@@ -94,7 +118,7 @@ const EXPERIENCE = [
 // ─── Sub-components ──────────────────────────────────────────────────────────
 
 const InfoCard = ({ icon, label, value, link, badge }) => (
-  <div className="ab-info-card animate-card">
+  <div className="ab-info-card">
     <div className="ab-info-card-icon">
       <i className={icon}></i>
     </div>
@@ -111,14 +135,14 @@ const InfoCard = ({ icon, label, value, link, badge }) => (
 );
 
 const TechBadge = ({ icon, label }) => (
-  <div className="ab-tech-badge animate-card" title={label}>
+  <div className="ab-tech-badge" title={label}>
     <i className={icon}></i>
     <span>{label}</span>
   </div>
 );
 
 const ResumeCard = ({ title, date, org, loc, desc, bullets }) => (
-  <div className="ab-resume-card animate-card">
+  <div className="ab-resume-card">
     <div className="ab-resume-dot"></div>
     <div className="ab-resume-body">
       <div className="ab-resume-header">
@@ -139,7 +163,11 @@ const ResumeCard = ({ title, date, org, loc, desc, bullets }) => (
 );
 
 // ─── Main Component ───────────────────────────────────────────────────────────
-const About = ({ activeSection, prevSection }) => (
+const About = ({ activeSection, prevSection }) => {
+  const isActive = activeSection === 'about';
+  const techCount = useCountUp(TECH.length, isActive);
+
+  return (
   <Section id="about" className="about" activeSection={activeSection} prevSection={prevSection}>
     <div className="container">
 
@@ -151,13 +179,42 @@ const About = ({ activeSection, prevSection }) => (
       </div>
 
       {/* ── Hero bio row ── */}
-      <div className="ab-bio-row animate-fade">
-        <div className="ab-bio-text">
-          <span className="ab-profession-chip">Full-Stack Developer &nbsp;·&nbsp; IT Support &nbsp;·&nbsp; Systems Analyst</span>
-          <p className="ab-bio-paragraph">
-            I am a passionate technology professional specializing in software development, systems analysis, and IT support. My experience includes designing and developing web-based applications, managing databases, troubleshooting technical issues, and implementing digital solutions that improve organizational efficiency. I have worked on various academic, institutional, and personal projects, including Wi-Fi Request Systems, Document Tracking Systems, University Voting Platforms, Attendance Management Systems, and Hotel Management Systems. My goal is to build secure, scalable, and user-friendly solutions that solve real-world problems while continuously expanding my expertise in modern technologies.
+      <div className="ab-bio-row">
+        <div className="ab-bio-card">
+          <div className="ab-chips">
+            <span className="ab-chip">Full-Stack Developer</span>
+            <span className="ab-chip">IT Support</span>
+            <span className="ab-chip">Systems Analyst</span>
+          </div>
+
+          <p className="ab-bio-paragraph ab-bio-lead">
+            I&apos;m a software developer and systems builder who turns real-world challenges into
+            reliable digital solutions.
           </p>
-          <a href="/cv/Prince Mpunga CV.pdf" download className="btn ab-cv-btn">
+          <p className="ab-bio-paragraph">
+            I specialize in designing and developing full-stack applications, with experience across
+            business systems, education platforms, attendance and biometric solutions, document
+            management, e-commerce, and custom organizational software.
+          </p>
+          <p className="ab-bio-paragraph">
+            I work across the entire development lifecycle&mdash;from understanding requirements and
+            designing databases to building interfaces, APIs, authentication, backend systems, and
+            deployment infrastructure. My toolkit includes Laravel, PHP, JavaScript, React, Python,
+            MySQL, Firebase, and modern web technologies.
+          </p>
+
+          <div className="ab-focus">
+            <span className="ab-focus-label">Focus areas</span>
+            <div className="ab-focus-tags">
+              <span>Business Systems</span>
+              <span>Education Platforms</span>
+              <span>Attendance &amp; Biometrics</span>
+              <span>Document Management</span>
+              <span>E-commerce</span>
+            </div>
+          </div>
+
+          <a href="/cv/Jacob Kitambala CV.pdf" download className="btn ab-cv-btn">
             <i className="fa fa-download"></i>&nbsp; Download CV
           </a>
         </div>
@@ -170,11 +227,15 @@ const About = ({ activeSection, prevSection }) => (
               <TechBadge key={label} icon={icon} label={label} />
             ))}
           </div>
+          <p className="ab-tech-foot">
+            <i className="fa fa-circle"></i>
+            <span className="ab-tech-count">{techCount}</span> technologies I build with
+          </p>
         </div>
       </div>
 
       {/* ── Contact info cards ── */}
-      <div className="ab-section-label animate-fade"><i className="fa fa-address-card"></i> Profile Information</div>
+      <div className="ab-section-label"><i className="fa fa-address-card"></i> Profile Information</div>
       <div className="ab-info-grid">
         {INFO_ITEMS.map((item) => (
           <InfoCard key={item.label} {...item} />
@@ -210,6 +271,7 @@ const About = ({ activeSection, prevSection }) => (
 
     </div>
   </Section>
-);
+  );
+};
 
 export default About;
